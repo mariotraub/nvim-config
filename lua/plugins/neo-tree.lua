@@ -9,10 +9,13 @@ return {
 	config = function()
 		require("neo-tree").setup({
 			filesystem = {
+				follow_current_file = {
+					enabled = true,
+				},
 				filtered_items = {
 					visible = true,
 					hide_dotfiles = false,
-					hide_gitignored = flase,
+					hide_gitignored = false,
 				}
 			},
 			event_handlers = {
@@ -22,11 +25,6 @@ return {
 						require("neo-tree.command").execute({ action = "close" })
 					end
 				}
-			},
-			filesystem = {
-				follow_current_file = {
-					enabled = true,
-				},
 			},
 		})
 		vim.keymap.set('n', '<C-n>', ':Neotree toggle<CR>', {})

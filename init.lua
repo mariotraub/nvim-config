@@ -16,5 +16,11 @@ vim.opt.rtp:prepend(lazypath)
 vim.opt.clipboard = "unnamedplus"
 local opts = {}
 
+-- Set the leader before loading plugins so their keymaps use Space.
+vim.g.mapleader = " "
+
+-- Enable pyright (needed for lsp apparently)
+vim.lsp.enable('pyright')
+
 require("vim-options")
 require("lazy").setup("plugins")
